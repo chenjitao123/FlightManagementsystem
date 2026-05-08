@@ -1,0 +1,38 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+D:/git项目/循环双链表/inc/main.h
+stdio.h
+-
+stdlib.h
+-
+
+D:/git项目/循环双链表/src/XListNode_Destory.c
+../inc/main.h
+D:/git项目/循环双链表/inc/main.h
+
+D:/git项目/循环双链表/src/XSListNode_Del.c
+../inc/main.h
+D:/git项目/循环双链表/inc/main.h
+
+D:/git项目/循环双链表/src/XSListNode_Init.c
+../inc/main.h
+D:/git项目/循环双链表/inc/main.h
+
+D:/git项目/循环双链表/src/XSListNode_Insert.c
+../inc/main.h
+D:/git项目/循环双链表/inc/main.h
+
+D:/git项目/循环双链表/src/XSListNode_Print.c
+../inc/main.h
+D:/git项目/循环双链表/inc/main.h
+
+D:/git项目/循环双链表/src/main.c
+../inc/main.h
+D:/git项目/循环双链表/inc/main.h
+
