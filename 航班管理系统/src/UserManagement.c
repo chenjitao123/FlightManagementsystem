@@ -27,6 +27,7 @@ void user_info_Print(void)
                    p->Personnel.flag == 1 ? "是" : "否");
         }
     }
+    while(getchar() != '\n');  
     printf("\n按回车返回...");
     getchar();
     CLEAR();
@@ -58,7 +59,7 @@ Useraddstart:
     printf("请输入电话号码: ");
     scanf("%s", New_Node->Personnel.phonenumber);
     
-    getchar(); // 清理缓冲区
+    getchar();
     printf("是否设置为管理员(Y/N): ");
     scanf("%c", &a);
     if(a == 'Y'|| a == 'y')
@@ -66,7 +67,7 @@ Useraddstart:
     else
         New_Node->Personnel.flag = 0;
 
-    // 插入链表
+
     New_Node->prev = PersonnelHead->prev;
     New_Node->next = PersonnelHead;
     PersonnelHead->prev->next = New_Node;
@@ -93,7 +94,7 @@ Useraddstart:
 
 void user_info_find(void)
 {
-    char key[50];  // 查询关键词
+    char key[50];  
     char a;
     int choice;
 
@@ -110,7 +111,7 @@ RESTART:
     scanf("%d", &choice);
     getchar();
 
-    // 统一表头
+  
     printf("\n【查询结果】\n");
     printf("%-10s %-10s %-10s %-20s %-10s\n",
            "用户ID", "姓名", "性别", "电话", "是否为管理员");
@@ -223,6 +224,7 @@ void user_info_del(void)
     char a;
 
 RESTART:
+    CLEAR();
     printf("*******欢迎使用本航司用户删除系统程序********\n");
     printf("请输入要删除的用户名：");
     scanf("%s", name);
@@ -231,36 +233,49 @@ RESTART:
     int found = 0;
     Personnelnodep p;
 
+    printf("\n%-10s %-10s %-10s %-20s %-10s\n",
+           "用户ID", "姓名", "性别", "电话", "管理员");
+    printf("--------------------------------------------------------------------------\n");
+
+  
     for (p = PersonnelHead->next; p != PersonnelHead; p = p->next)
     {
         if (strcmp(p->Personnel.name, name) == 0)
         {
             found = 1;
-            printf("确认删除该用户(Y/N)：");
-            scanf("%c", &a);
-            getchar();
-
-            if (a == 'y' || a == 'Y')
-            {
-    
-                p->prev->next = p->next;
-                p->next->prev = p->prev;
-                free(p);
-                printf("用户删除成功\n");
-            }
-            else
-            {
-                printf("已取消删除\n");
-            }
+            printf("%-10lld %-10s %-10s %-20s %-10s\n",
+                   p->Personnel.userID,
+                   p->Personnel.name,
+                   p->Personnel.gender,
+                   p->Personnel.phonenumber,
+                   p->Personnel.flag == 1 ? "是" : "否");
             break;
         }
     }
 
     if (!found)
     {
-        printf("==============================================================\n");
-        printf("                     无此用户！\n");
-        printf("==============================================================\n");
+        printf("\n                     无此用户！\n");
+    }
+    else
+    {
+
+        printf("\n确认删除该用户(Y/N)：");
+        scanf("%c", &a);
+        getchar();
+
+        if (a == 'y' || a == 'Y')
+        {
+            // 双向链表正确删除
+            p->prev->next = p->next;
+            p->next->prev = p->prev;
+            free(p);
+            printf("用户删除成功！\n");
+        }
+        else
+        {
+            printf("已取消删除！\n");
+        }
     }
 
     printf("\n是否继续删除(Y),返回菜单(Q): ");
@@ -269,7 +284,6 @@ RESTART:
 
     if (a == 'y' || a == 'Y')
     {
-        CLEAR();
         goto RESTART;
     }
     else
@@ -281,11 +295,12 @@ RESTART:
 
 void user_info_modify(void)
 {
-    char name[20];   
+    char name[20];
     char a;
-    int choose;      
+    int choose;
 
 RESTART:
+    CLEAR();
     printf("*******欢迎使用本航司用户修改系统********\n");
     printf("请输入要修改的用户名：");
     scanf("%s", name);
@@ -294,116 +309,111 @@ RESTART:
     int found = 0;
     Personnelnodep p;
 
+
+    printf("\n%-10s %-10s %-10s %-20s %-10s\n",
+           "用户ID", "姓名", "性别", "电话", "管理员");
+    printf("----------------------------------------------------------------\n");
+
+    
     for (p = PersonnelHead->next; p != PersonnelHead; p = p->next)
     {
         if (strcmp(p->Personnel.name, name) == 0)
         {
             found = 1;
+            printf("%-10lld %-10s %-10s %-20s %-10s\n",
+                   p->Personnel.userID,
+                   p->Personnel.name,
+                   p->Personnel.gender,
+                   p->Personnel.phonenumber,
+                   p->Personnel.flag == 1 ? "是" : "否");
             break;
         }
     }
 
     if (!found)
     {
-        printf("===========================================\n");
-        printf("              未找到该用户！\n");
-        printf("===========================================\n");
-
+        printf("\n              未找到该用户！\n");
         printf("\n继续操作(Y) / 返回菜单(Q): ");
         scanf("%c", &a);
         getchar();
-
-        if (a == 'y' || a == 'Y')
-        {
-            CLEAR();
-            goto RESTART;
-        }
-        else
-        {
-            CLEAR();
-            root_interface_selection();
-        }
+        if (a == 'y' || a == 'Y') goto RESTART;
+        else { CLEAR(); return; }
     }
 
-  
+
     while (1)
     {
-        CLEAR();
-        printf("******* 当前修改用户：%s *******\n", p->Personnel.name);
-        printf("1 —— 修改用户名\n");
-        printf("2 —— 修改密码\n");
-        printf("3 —— 修改性别\n");
-        printf("4 —— 修改电话\n");
-        printf("5 —— 修改管理员权限\n");
-        printf("0 —— 保存并退出\n\n");
+        printf("\n===== 请选择要修改的项目 =====\n");
+        printf("1. 修改用户名      2. 修改密码\n");
+        printf("3. 修改性别        4. 修改电话\n");
+        printf("5. 修改管理员权限  0. 退出修改\n");
+        printf("请选择：");
 
-        printf("请选择修改项：");
-        scanf("%d", &choose);
+
+        while (scanf("%d", &choose) != 1) {
+            while (getchar() != '\n');
+            printf("输入错误，请输入数字：");
+        }
         getchar();
 
-        switch (choose)
-        {
-        case 1:
+        if (choose == 1) {
             printf("请输入新用户名：");
             scanf("%s", p->Personnel.name);
             getchar();
-            printf("用户名修改成功！\n");
-            break;
-
-        case 2:
+        }
+        else if (choose == 2) {
             printf("请输入新密码：");
             scanf("%s", p->Personnel.passwd);
             getchar();
-            printf("密码修改成功！\n");
-            break;
-
-        case 3:
+        }
+        else if (choose == 3) {
             printf("请输入新性别：");
             scanf("%s", p->Personnel.gender);
             getchar();
-            printf("性别修改成功！\n");
-            break;
-
-        case 4:
+        }
+        else if (choose == 4) {
             printf("请输入新电话：");
             scanf("%s", p->Personnel.phonenumber);
             getchar();
-            printf("电话修改成功！\n");
-            break;
-
-        case 5:
+        }
+        else if (choose == 5) {
             printf("是否设为管理员(Y/N)：");
             scanf("%c", &a);
             getchar();
             p->Personnel.flag = (a == 'y' || a == 'Y') ? 1 : 0;
-            printf(" 权限修改成功！\n");
+        }
+        else if (choose == 0) {
+            printf("退出修改\n");
             break;
-
-        case 0:
-            printf("\n 全部修改已保存！\n");
-            goto END;
-
-        default:
+        }
+        else {
             printf("输入错误！\n");
+            continue;
         }
 
-        printf("\n按回车继续...");
-        getchar();
+        CLEAR();
+        printf("%-10s %-10s %-10s %-20s %-10s\n",
+               "用户ID", "姓名", "性别", "电话", "管理员");
+        printf("----------------------------------------------------------------\n");
+        printf("%-10lld %-10s %-10s %-20s %-10s\n",
+               p->Personnel.userID,
+               p->Personnel.name,
+               p->Personnel.gender,
+               p->Personnel.phonenumber,
+               p->Personnel.flag == 1 ? "是" : "否");
     }
 
 END:
     printf("\n继续修改其他用户(Y) / 返回菜单(Q): ");
     scanf("%c", &a);
     getchar();
-
-    if (a == 'y' || a == 'Y')
-    {
-        CLEAR();
+    if (a == 'y' || a == 'Y') 
+    { 
         goto RESTART;
     }
-    else
-    {
+    else 
+    { 
         CLEAR();
-        return;
+         return; 
     }
 }

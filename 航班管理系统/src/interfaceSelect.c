@@ -7,7 +7,14 @@ void Main_interface_selection()
 MAIN_MENU:
     interface();
     printf("请选择您的操作：");
-    scanf("%d", &select);
+
+    while (scanf("%d", &select) != 1)
+    {
+        while (getchar() != '\n');
+        printf("输入错误，请输入数字！\n");
+        printf("请选择您的操作：");
+    }
+
     printf("\n");
 
     switch (select)
@@ -15,20 +22,20 @@ MAIN_MENU:
     case 1:
         CLEAR();
         Login();
-        goto MAIN_MENU;   
+        break;
     case 2:
         CLEAR();
         Register();
-        goto MAIN_MENU;
+        break;
     case 0:
         CLEAR();
-        return;         
+        return;
     default:
         printf("输入错误,请重新输入\n");
-        goto MAIN_MENU;
+        break;
     }
+    goto MAIN_MENU;
 }
-
 // 管理员界面
 void root_interface_selection()
 {
@@ -36,7 +43,15 @@ void root_interface_selection()
 ROOT_MENU:
     rootInterface();
     printf("请选择您的操作：");
-    scanf("%d", &select);
+    
+    while (scanf("%d", &select) != 1) 
+    {
+       
+        while (getchar() != '\n'); 
+        printf("输入错误，请输入数字！\n");
+        printf("请选择您的操作：");
+    }
+
     printf("\n");
 
     switch (select)
@@ -44,18 +59,20 @@ ROOT_MENU:
     case 1:
         CLEAR();
         Flight_management_interface_selection();
-        goto ROOT_MENU;
+        break; 
     case 2:
         CLEAR();
         user_management_interface_selection();
-        goto ROOT_MENU;
+        break;
     case 0:
         CLEAR();
         return;
     default:
-        printf("输入错误,请重新输入\n");
-        goto ROOT_MENU;
+        printf("输入错误，请重新输入！\n");
+        break;
     }
+
+    goto ROOT_MENU; 
 }
 
 // 用户界面
@@ -65,7 +82,14 @@ void user_interface_selection()
 USER_MENU:
     userInterface();
     printf("请选择您的操作：");
-    scanf("%d", &select);
+
+    while (scanf("%d", &select) != 1)
+    {
+        while (getchar() != '\n');
+        printf("输入错误，请输入数字！\n");
+        printf("请选择您的操作：");
+    }
+
     printf("\n");
 
     switch (select)
@@ -73,22 +97,23 @@ USER_MENU:
     case 1:
         CLEAR();
         flight_info_find();
-        goto USER_MENU;
+        break;
     case 2:
         CLEAR();
         flight_Appointment();
-        goto USER_MENU;
+        break;
     case 3:
         CLEAR();
         Flight_reservation_canceled();
-        goto USER_MENU;
+        break;
     case 0:
         CLEAR();
-        return;  
+        return;
     default:
         printf("输入错误,请重新输入\n");
-        goto USER_MENU;
+        break;
     }
+    goto USER_MENU;
 }
 
 // 航班管理
@@ -98,7 +123,14 @@ void Flight_management_interface_selection()
 FLIGHT_MENU:
     Flightmanagement_Interface();
     printf("请选择您的操作：");
-    scanf("%d", &select);
+
+    while (scanf("%d", &select) != 1)
+    {
+        while (getchar() != '\n');
+        printf("输入错误，请输入数字！\n");
+        printf("请选择您的操作：");
+    }
+
     printf("\n");
 
     switch (select)
@@ -106,30 +138,31 @@ FLIGHT_MENU:
     case 1:
         CLEAR();
         flight_info_add();
-        goto FLIGHT_MENU;
+        break;
     case 2:
         CLEAR();
         flight_info_delete();
-        goto FLIGHT_MENU;
+        break;
     case 3:
         CLEAR();
         flight_info_modify();
-        goto FLIGHT_MENU;
+        break;
     case 4:
         CLEAR();
         flight_info_Print();
-        goto FLIGHT_MENU;
+        break;
     case 5:
         CLEAR();
         reservation_info_Print();
-        goto FLIGHT_MENU;
+        break;
     case 0:
         CLEAR();
         return;
     default:
         printf("输入错误,请重新输入\n");
-        goto FLIGHT_MENU;
+        break;
     }
+    goto FLIGHT_MENU;
 }
 
 // 用户管理
@@ -139,7 +172,14 @@ void user_management_interface_selection()
 USER_MANAGE_MENU:
     Usermanagement_Interface();
     printf("请选择您的操作：");
-    scanf("%d", &select);
+
+    while (scanf("%d", &select) != 1)
+    {
+        while (getchar() != '\n');
+        printf("输入错误，请输入数字！\n");
+        printf("请选择您的操作：");
+    }
+
     printf("\n");
 
     switch (select)
@@ -147,30 +187,31 @@ USER_MANAGE_MENU:
     case 1:
         CLEAR();
         user_info_add();
-        goto USER_MANAGE_MENU;
+        break;
     case 2:
         CLEAR();
         user_info_find();
-        goto USER_MANAGE_MENU;
+        break;
     case 3:
         CLEAR();
         user_info_modify();
-        goto USER_MANAGE_MENU;
+        break;
     case 4:
         CLEAR();
         user_info_del();
-        goto USER_MANAGE_MENU;
+        break;
     case 5:
         CLEAR();
         user_info_Print();
-        goto USER_MANAGE_MENU;
+        break;
     case 0:
         CLEAR();
         return;
     default:
         printf("输入错误,请重新输入\n");
-        goto USER_MANAGE_MENU;
+        break;
     }
+    goto USER_MANAGE_MENU;
 }
 
 
