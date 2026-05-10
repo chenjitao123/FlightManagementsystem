@@ -80,17 +80,18 @@ void user_interface_selection()
 {
     int select;
 USER_MENU:
+    CLEAR();
     userInterface();
     printf("请选择您的操作：");
 
     while (scanf("%d", &select) != 1)
     {
         while (getchar() != '\n');
-        printf("输入错误，请输入数字！\n");
-        printf("请选择您的操作：");
+        CLEAR();
+        userInterface();
+        printf("输入错误，请输入数字！\n请选择您的操作：");
     }
-
-    printf("\n");
+    getchar();
 
     switch (select)
     {
@@ -110,7 +111,9 @@ USER_MENU:
         CLEAR();
         return;
     default:
-        printf("输入错误,请重新输入\n");
+        printf("输入错误，请重新输入\n");
+        printf("按回车继续...");
+        getchar();
         break;
     }
     goto USER_MENU;

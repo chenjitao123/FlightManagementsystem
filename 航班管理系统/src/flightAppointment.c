@@ -147,23 +147,24 @@ void reservation_info_Print(void)
     CLEAR();
 }
 
-//本次登录信息打印
+
 void Flight_reservation_canceled(void)
 {
     char a;
-    int cancelID;  // 要取消的预约序号
+    int cancelID;
+    AppointmentNodep p;
+    AppointmentNodep target = NULL;
 
-    AppointmentNodep p = AppointmentHead->next;
 
     printf("*******欢迎使用本航司航班预约取消系统********\n");
     printf("\n【您的预约信息】\n");
 
     printf("%-8s %-8s %-8s %-12s %-12s %-20s %-20s\n",
            "序号", "姓名", "航班号", "始发地", "目的地", "出发时间", "到达时间");
-    printf("---------------------------------------------------------------------------------------------------------\n");
+    printf("--------------------------------------------------------------------------\n");
 
     int found = 0;
-    for (; p != AppointmentHead; p = p->next)
+    for (p = AppointmentHead->next; p != AppointmentHead; p = p->next)
     {
         if (p->reservation.userID == LOGINUID)
         {
@@ -184,15 +185,18 @@ void Flight_reservation_canceled(void)
         printf("\t\t\t您暂无预约信息！\n");
         printf("\n按回车返回...");
         getchar();
-        CLEAR();
         return;
     }
 
     printf("\n请输入要取消的预约序号：");
-    scanf("%d", &cancelID);
+    while (scanf("%d", &cancelID) != 1)
+    {
+        while (getchar() != '\n');
+        printf("输入无效！请输入数字序号：");
+    }
     getchar();
 
-    AppointmentNodep target = NULL;
+    target = NULL;
     for (p = AppointmentHead->next; p != AppointmentHead; p = p->next)
     {
         if (p->reservation.userID == LOGINUID && p->reservation.reservationID == cancelID)
@@ -207,7 +211,6 @@ void Flight_reservation_canceled(void)
         printf("未找到该预约！\n");
         printf("\n按回车返回...");
         getchar();
-        CLEAR();
         return;
     }
 
@@ -217,12 +220,14 @@ void Flight_reservation_canceled(void)
 
     if (a == 'y' || a == 'Y')
     {
-        Flightnodep flight_p = FlightHead->next;
-        for (; flight_p != FlightHead; flight_p = flight_p->next)
+        Flightnodep flight_p;
+        int seat_found = 0;
+        for (flight_p = FlightHead->next; flight_p != FlightHead; flight_p = flight_p->next)
         {
             if (strcmp(flight_p->flightinfo.flightID, target->reservation.flightID) == 0)
             {
                 flight_p->flightinfo.seatsNumber++;
+                seat_found = 1;
                 break;
             }
         }
@@ -232,15 +237,14 @@ void Flight_reservation_canceled(void)
         free(target);
         target = NULL;
 
-        printf("\n预约取消成功,座位已恢复\n");
+        printf("\n预约取消成功！座位已恢复\n");
     }
     else
     {
         printf("\n已取消操作\n");
     }
 
-    while(getchar() != '\n');  
     printf("\n按回车返回...");
     getchar();
-    CLEAR();
+    return;
 }

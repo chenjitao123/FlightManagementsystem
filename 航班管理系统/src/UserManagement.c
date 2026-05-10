@@ -266,7 +266,6 @@ RESTART:
 
         if (a == 'y' || a == 'Y')
         {
-            // 双向链表正确删除
             p->prev->next = p->next;
             p->next->prev = p->prev;
             free(p);
@@ -336,8 +335,13 @@ RESTART:
         printf("\n继续操作(Y) / 返回菜单(Q): ");
         scanf("%c", &a);
         getchar();
-        if (a == 'y' || a == 'Y') goto RESTART;
-        else { CLEAR(); return; }
+        if (a == 'y' || a == 'Y')
+         goto RESTART;
+        else 
+        { 
+            CLEAR();
+            return;   
+        }
     }
 
 

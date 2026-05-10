@@ -9,6 +9,7 @@ long long FID = 0;
 long long RID = 0;
 
 long long LOGINUID;
+
 char LOGINNAME[NAMESIZE];
  
 int main(int argc, char const *argv[])
